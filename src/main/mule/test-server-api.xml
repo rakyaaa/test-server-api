@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:tls="http://www.mulesoft.org/schema/mule/tls"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/tls http://www.mulesoft.org/schema/mule/tls/current/mule-tls.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="2be5d1ff-32c6-484f-9c4f-e2ab3f118a89" >
+		<http:listener-connection protocol="HTTPS" host="localhost" port="8092" tlsContext="TLS_Context_common"/>
+	</http:listener-config>
+	<tls:context name="TLS_Context_common" doc:name="TLS Context" doc:id="4741a9ee-287d-4a88-9217-185ade55ffd4" >
+		<tls:trust-store path="certs/${env}-truststore.jks" password="rakesh" type="jks" />
+		<tls:key-store type="jks" path="certs/${env}-keystore.jks" alias="localhost" keyPassword="rakesh" password="rakesh" />
+	</tls:context>
+	<global-property doc:name="Global Property" doc:id="af60acf7-e74e-4dcf-920e-f0ad05ae93b2" name="env" value="dev" />
+	
+	<import doc:name="Import" doc:id="74a1e11a-2e84-4a49-ac01-7a3312553576" file="commom-global-config.xml" />
+	<flow name="test-server-apiFlow" doc:id="ab67f0e8-55af-4baf-9848-11c40a964ee3" >
+		<http:listener doc:name="Listener" doc:id="efee9667-2f8e-4911-a925-5158fbd6f6a9" config-ref="HTTP_Listener_config" path="/server"/>
+		<logger level="INFO" doc:name="Start Logger" doc:id="1eea222b-dd23-4aac-a055-2abd9ac07d6f" message="Start Server Logger"/>
+		<set-payload value='#["I am from server API."]' doc:name="Set Payload" doc:id="e83e06e7-8163-45ce-a02c-a8e2b5533fdd" />
+		<logger level="INFO" doc:name="End Logger" doc:id="6b50d932-a3a4-4982-9a29-9b8612b9ffe8" message="End Server Logger"/>
+	</flow>
+</mule>
